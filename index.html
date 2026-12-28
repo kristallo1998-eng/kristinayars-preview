@@ -767,7 +767,36 @@
       </div>
     </section>
 
-    <!-- RETURNS -->
+\    <section id="lead" class="section section-alt">
+      <div class="lead-form" id="lead-form">
+        <form class="lead-form" id="lead-form" novalidate>
+          <div class="lead-grid">
+            <label class="sel lead-field"><span>Имя *</span><input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
+            <label class="sel lead-field"><span>Размер</span>
+              <select name="size">
+                <option value="">Не выбран</option>
+                <option value="38">38</option><option value="40">40</option><option value="42">42</option>
+                <option value="44">44</option><option value="46">46</option><option value="48">48</option>
+                <option value="50">50</option><option value="52">52</option><option value="54">54</option>
+                <option value="56">56</option><option value="58">58</option>
+              </select>
+            </label>
+            <label class="sel lead-field"><span>Бюстгалтер</span>
+              <select name="bust">
+                <option value="">Не выбирать</option>
+                <option value="XS">XS</option><option value="S">S</option><option value="M">M</option>
+                <option value="L">L</option><option value="XL">XL</option>
+              </select>
+            </label>
+            <label class="sel lead-field"><span>Рост, см</span><input type="text" name="height" placeholder="Например, 168"></label>
+            <label class="sel lead-field lead-field-wide"><span>Мерки, ткань, пожелания</span><textarea name="notes" rows="3" placeholder="Цвет, ткань, сроки, пожелания по посадке"></textarea></label>
+          </div>
+          <div class="lead-actions">
+            <button type="submit" class="btn">Отправить заявку</button>
+          </div>
+        </form>
+      </div>
+    </section>    <!-- RETURNS -->
         <section id="returns" class="section section-alt">
       <h2>Возврат и обмен</h2>
       <table class="return-table">
@@ -931,6 +960,6 @@
 
   <!-- Аналитика подключена сразу после brand.js — события при загрузке страницы
        (order_start и др.) не теряются из-за отсутствия ymGoal. -->
-<!-- build 2026-12-29 01:36:04 -->
+<!-- build 2026-12-29 01:53:34 -->
 </body>
 </html>
