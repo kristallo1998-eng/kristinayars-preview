@@ -41,9 +41,19 @@
   };
 
   function getOptions(values) {
-    return values.map(function (v) {
+    var html = '<option value="">Не выбран</option>';
+    html += values.map(function (v) {
       return '<option value="' + v + '">' + v + '</option>';
     }).join("");
+    return html;
+  }
+
+  function getHeightOptions() {
+    var html = '<option value="">Не выбран</option>';
+    html += [152, 156, 160, 164, 168, 172, 176, 180, 184, 188, 190].map(function (v) {
+      return '<option value="' + v + '">' + v + ' см</option>';
+    }).join("");
+    return html;
   }
 
   function setSizeOptions(item) {
@@ -55,11 +65,22 @@
     // reset values
     sizeSelect.innerHTML = "";
     heightSelect.innerHTML = "";
-    var opts = getOptions(isLingerie ? ["XS", "S", "M", "L", "XL"] : [38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58]);
-    sizeSelect.innerHTML = opts;
-    // показатель размера всегда виден; рост скрыт для нижнего белья
-    sizeSelect.hidden = false;
-    heightSelect.hidden = isLingerie;
+    // Для нижнего белья показываем размеры XS/S/M/L/XL в поле рост
+    if (isLingerie) {
+      sizeSelect.innerHTML = getOptions(["XS", "S", "M", "L", "XL"]);
+      heightSelect.innerHTML = getHeightOptions(); // пустой список или оставить пустым
+      // размер всегда виден, рост показываем размеры
+      sizeSelect.hidden = false;
+      heightSelect.hidden = false;
+      // заполняем рост теми же размерами, что и в карточке
+      heightSelect.innerHTML = getOptions(["XS", "S", "M", "L", "XL"]);
+    } else {
+      // для обычных изделий: 38–58 в размере, рост скрыт
+      sizeSelect.innerHTML = getOptions([38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58]);
+      heightSelect.innerHTML = "";
+      sizeSelect.hidden = false;
+      heightSelect.hidden = true;
+    }
     // reset selected value
     if (sizeSelect.options.length) sizeSelect.selectedIndex = 0;
     if (heightSelect.options.length) heightSelect.selectedIndex = 0;
