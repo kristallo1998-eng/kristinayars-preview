@@ -165,7 +165,7 @@ button, a, [role="button"], select, input { -webkit-tap-highlight-color: transpa
 .lead-form .lead-grid { 
   display: grid; 
   grid-template-columns: 1fr; 
-  gap: 16px; 
+  gap: 20px 24px; 
 }
 .lead-form .lead-field { 
   display: flex; 
@@ -179,12 +179,23 @@ button, a, [role="button"], select, input { -webkit-tap-highlight-color: transpa
   display: flex; 
   flex-direction: column; 
   gap: 4px; 
+  align-items: flex-start;
 }
 .lead-form .sel span { 
   font-size: 11px; 
   letter-spacing: .1em; 
   text-transform: uppercase; 
   color: var(--muted); 
+}
+.lead-form .sel label { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  margin-bottom: 8px;
+}
+.lead-form .sel input, .lead-form .sel select {
+  flex: 1;
+  min-width: 120px;
 }
 .lead-form select {
   padding: 10px 14px; 
