@@ -1,7 +1,6 @@
-// KRISTINAYARS — форма заявки на пошив (главная страница).
-// Without a backend: собирает текст заявки и открывает Telegram-бот
-// @KRISTINAYARS_bot с готовым сообщением (бот пересылает его в чат бренда).
-// Цель «lead_submit» уходит в Метрику и GA4, если дано согласие на аналитику.
+// KRISTINAYARS — форма заявки на пошив (главная).
+// Dynamically populates size/height select based on product item.
+// Цель 'lead_submit' уходит в Метрику и GA4 (если данные согласованы).
 
 (function () {
   "use strict";
@@ -12,11 +11,6 @@
   var errorBox = document.getElementById("lead-error");
   var doneBox = document.getElementById("lead-done");
   var reopen = document.getElementById("lead-reopen");
-
-  // namedItem избегает коллизии с методом HTMLCollection.item()
-  function field(name) {
-    return form.elements.namedItem(name);
-  }
 
   function showError(text, field) {
     if (errorBox) {
@@ -36,19 +30,69 @@
   form.addEventListener("input", clearError);
   form.addEventListener("change", clearError);
 
+  // Сопоставление категорий с вариантами размера
+  var sizeMap = {
+    // Для нижнего белья: XS S M L XL
+    "нижнее белье": ["XS", "S", "M", "L", "XL"],
+    "трусы": ["XS", "S", "M", "L", "XL"],
+    "строу": ["XS", "S", "M", "L", "XL"],
+    // Для всех остальных: 38–58
+    "default": [38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58]
+  };
+
+  function getOptions(values) {
+    return values.map(function (v) {
+      return '<option value="' + v + '">' + v + '</option>';
+    }).join("");
+  }
+
+  function setSizeOptions(item) {
+    var lower = (item || "").toLowerCase();
+    // определить, относится ли к нижнему белью
+    var isLingerie = lower.includes("нижнее") || lower.includes("трусы") || lower.includes("строу");
+    var sizeSelect = form.elements.namedItem("size");
+    var heightSelect = form.elements.namedItem("height");
+    // reset values
+    sizeSelect.innerHTML = "";
+    heightSelect.innerHTML = "";
+    var opts = getOptions(isLingerie ? ["XS", "S", "M", "L", "XL"] : [38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58]);
+    sizeSelect.innerHTML = opts;
+    // показатель размера всегда виден; рост скрыт для нижнего белья
+    sizeSelect.hidden = false;
+    heightSelect.hidden = isLingerie;
+    // reset selected value
+    if (sizeSelect.options.length) sizeSelect.selectedIndex = 0;
+    if (heightSelect.options.length) heightSelect.selectedIndex = 0;
+  }
+
+  // при выборе изделия — пересобрать варианты размера
+  var itemSelect = form.elements.namedItem("item");
+  if (itemSelect) {
+    itemSelect.addEventListener("change", function () {
+      setSizeOptions(this.value);
+    });
+    // initial set
+    setSizeOptions(itemSelect.value);
+  }
+
+  function field(name) {
+    return form.elements.namedItem(name);
+  }
+
+  function fmt(v) { return v || ""; }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     clearError();
 
     var fName = field("name"), fContact = field("contact"), fItem = field("item");
-    var fSize = field("size"), fHeight = field("height");
-    var fNotes = field("notes"), fConsent = field("consent");
-    var name = fName.value.trim();
-    var contact = fContact.value.trim();
-    var item = fItem.value.trim();
-    var size = fSize.value.trim();
-    var height = fHeight.value.trim();
-    var notes = fNotes.value.trim();
+    var fSize = field("size"), fHeight = field("height"), fNotes = field("notes"), fConsent = field("consent");
+    var name = fmt(fName.value.trim());
+    var contact = fmt(fContact.value.trim());
+    var item = fmt(fItem.value.trim());
+    var size = fmt(fSize.value.trim());
+    var height = fmt(fHeight.value.trim());
+    var notes = fmt(fNotes.value.trim());
     var consent = fConsent.checked;
 
     if (name.length < 2) {
@@ -73,20 +117,25 @@
     if (size) lines.push("Размер: " + size);
     if (height) lines.push("Рост: " + height + " см");
     if (notes) lines.push("Пожелания: " + notes);
-    lines.push("Источник: форма на сайте " + (typeof siteUrl === "function" ? siteUrl("#lead") : "https://www.kristinayars.ru/#lead"));
+    lines.push("Источник: форма на сайте https://www.kristinayars.ru/#lead");
 
     var bot = (typeof BRAND !== "undefined" && BRAND.bot) || "https://t.me/KRISTINAYARS_bot";
     var url = bot + "?text=" + encodeURIComponent(lines.join("\n"));
 
     if (typeof window.ymGoal === "function") {
-      window.ymGoal("lead_submit", { item: item, size: size, height: height, source: "lead_form" });
+      window.ymGoal("lead_submit", {
+        item: item,
+        size: size,
+        height: height,
+        source: "lead_form"
+      });
     }
 
     if (reopen) reopen.href = url;
     if (doneBox) doneBox.hidden = false;
     clearError();
 
-    // Открываем чат в новой вкладке прямо из обработчика клика (user gesture).
+    // user‑gesture: open Telegram chat
     var win = window.open(url, "_blank", "noopener");
     if (!win && reopen) reopen.focus();
   });

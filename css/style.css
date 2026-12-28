@@ -1651,15 +1651,15 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 @media (max-width:760px){#catalog{padding-top:10px}}
 
 /* Форма заявки на пошив (главная) */
-.section-lead{padding-left:0;padding-right:0}
-.lead-inner{padding:0 24px}
 .lead-intro{max-width:720px;color:var(--muted);font-size:16px;margin-bottom:24px}
-.lead-form{width:100%;max-width:none;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 24px}
+.lead-form{width:100%;max-width:960px;margin:0 auto;background:rgba(46,45,43,.52);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);padding:28px}
 .lead-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}
 .lead-field-wide{grid-column:1 / -1}
-.lead-field input,.lead-field textarea{width:100%;background-color:var(--card);color:var(--cream);border:1px solid var(--line);border-radius:0;padding:8px 14px;font-size:14px;font-family:inherit;resize:vertical}
+.lead-form .sel select,.lead-field input,.lead-field textarea{background-color:rgba(46,45,43,.52);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);color:var(--cream);border-radius:0;padding:8px 14px;font-size:14px;font-family:inherit;resize:vertical}
+.lead-form .sel select{padding:8px 30px 8px 14px;min-width:0;width:100%}
+.lead-form .sel select option{background:rgba(46,45,43,.95);color:var(--cream)}
 .lead-field input::placeholder,.lead-field textarea::placeholder{color:rgba(179,171,156,.6)}
-.lead-field input:focus,.lead-field textarea:focus{border-color:var(--beige);outline:none}
+.lead-form .sel select:focus,.lead-field input:focus,.lead-field textarea:focus{border-color:var(--beige);outline:none}
 .lead-consent{display:flex;align-items:flex-start;gap:9px;margin:18px 0;font-size:13px;color:var(--muted);cursor:pointer}
 .lead-consent input{margin-top:4px;accent-color:var(--beige)}
 .lead-consent a,.lead-alt a{color:var(--beige);text-decoration:underline;text-underline-offset:3px}
@@ -1670,4 +1670,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .lead-done{margin-top:18px;padding:16px 18px;border-left:2px solid var(--beige);background:rgba(216,208,189,.08);color:var(--cream);font-size:15px;line-height:1.6}
 .lead-done .btn{margin-left:12px;padding:8px 16px;font-size:13px}
 @media (max-width:900px){.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.section-lead{padding-top:40px;padding-bottom:40px}.lead-inner{padding:0 14px}.lead-form{padding:18px 14px}.lead-grid{grid-template-columns:1fr;gap:14px}.lead-actions .btn{width:100%;text-align:center}.lead-done .btn{display:inline-block;width:100%;margin:12px 0 0;text-align:center}}
+@media (max-width:760px){.lead-form{padding:18px}.lead-grid{grid-template-columns:1fr;gap:14px}.lead-actions .btn{width:100%;text-align:center}.lead-done .btn{display:inline-block;width:100%;margin:12px 0 0;text-align:center}}
+.lead-form .sel select{background:var(--card);color:var(--cream);border:1px solid var(--line);-webkit-appearance:none;appearance:none;padding:8px 14px;font-size:14px}
+.lead-form .sel select::-ms-expand{display:none}
