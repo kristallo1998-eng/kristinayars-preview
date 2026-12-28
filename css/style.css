@@ -1674,3 +1674,47 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .lead-form .sel select{background:transparent;color:var(--cream);border:1px solid var(--line);-webkit-appearance:none;appearance:none;padding:8px 14px;font-size:14px;cursor:text}
 .lead-form .sel select::-ms-expand{display:none}
 .lead-form .sel select:focus{outline:none}
+
+/* Return table styles */
+.return-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 14px;
+}
+.return-table caption {
+  caption-side: bottom;
+  padding: 12px 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: left;
+}
+.return-table th,
+.return-table td {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  vertical-align: top;
+}
+.return-table th {
+  background: var(--card);
+  color: var(--cream);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 12px 14px;
+}
+.return-table td {
+  color: var(--cream);
+}
+.return-table tbody tr:nth-child(odd) td {
+  background: var(--bg-alt);
+}
+@media (max-width: 760px) {
+  .return-table th,
+  .return-table td {
+    padding: 10px 8px;
+  }
+  .return-table caption {
+    font-size: 12px;
+  }
+}
