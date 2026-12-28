@@ -61,29 +61,29 @@
     // определить, относится ли к нижнему белью
     var isLingerie = lower.includes("нижнее") || lower.includes("трусы") || lower.includes("строу");
     var sizeSelect = form.elements.namedItem("size");
-    var heightSelect = form.elements.namedItem("height");
+    var bustSelect = form.elements.namedItem("bust"); // новое поле: бюстгалтер
     // reset values
     sizeSelect.innerHTML = "";
-    heightSelect.innerHTML = "";
-    // Для нижнего белья показываем размеры XS/S/M/L/XL в поле рост
+    bustSelect.innerHTML = "";
+    // Для нижнего белья показываем размеры XS/S/M/L/XL в поле бюстгалтер
     if (isLingerie) {
       sizeSelect.innerHTML = getOptions(["XS", "S", "M", "L", "XL"]);
-      heightSelect.innerHTML = getHeightOptions(); // пустой список или оставить пустым
-      // размер всегда виден, рост показываем размеры
+      // бюстгалтер: первый пункт "не выбирать", остальные — те же XS/S/M/L/XL
+      bustSelect.innerHTML = '<option value="">Не выбирать</option>' + getOptions(["XS", "S", "M", "L", "XL"]);
       sizeSelect.hidden = false;
-      heightSelect.hidden = false;
-      // заполняем рост теми же размерами, что и в карточке
-      heightSelect.innerHTML = getOptions(["XS", "S", "M", "L", "XL"]);
+      bustSelect.hidden = false;
+      sizeSelect.size = 4; // видимый размер списка
+      bustSelect.size = 4;
     } else {
-      // для обычных изделий: 38–58 в размере, рост скрыт
+      // для обычных изделий: 38–58 в размере, бюстгалтер скрыт
       sizeSelect.innerHTML = getOptions([38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58]);
-      heightSelect.innerHTML = "";
+      bustSelect.innerHTML = '<option value="">Не выбирать</option>';
       sizeSelect.hidden = false;
-      heightSelect.hidden = true;
+      bustSelect.hidden = true;
     }
     // reset selected value
     if (sizeSelect.options.length) sizeSelect.selectedIndex = 0;
-    if (heightSelect.options.length) heightSelect.selectedIndex = 0;
+    if (bustSelect.options.length) bustSelect.selectedIndex = 0;
   }
 
   // при выборе изделия — пересобрать варианты размера
@@ -136,6 +136,7 @@
       "Изделие: " + item,
     ];
     if (size) lines.push("Размер: " + size);
+    if (bust) lines.push("Бюстгалтер: " + bust);
     if (height) lines.push("Рост: " + height + " см");
     if (notes) lines.push("Пожелания: " + notes);
     lines.push("Источник: форма на сайте https://www.kristinayars.ru/#lead");
