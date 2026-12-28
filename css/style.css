@@ -187,13 +187,15 @@ button, a, [role="button"], select, input { -webkit-tap-highlight-color: transpa
   text-transform: uppercase; 
   color: var(--muted); 
 }
-.lead-form .sel label { 
+.lead-form .sel > div { 
   display: flex; 
   align-items: center; 
   gap: 12px; 
   margin-bottom: 8px;
+  flex: 1;
+  min-width: 0;
 }
-.lead-form .sel input, .lead-form .sel select {
+.lead-form .sel > div input, .lead-form .sel > div select {
   flex: 1;
   min-width: 120px;
 }
