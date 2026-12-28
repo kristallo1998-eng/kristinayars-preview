@@ -153,6 +153,64 @@ button, a, [role="button"], select, input { -webkit-tap-highlight-color: transpa
   background: var(--olive); margin-top: 10px;
 }
 
+/* LEAD FORM — concise style matching site blocks */
+.lead-form { 
+  background: var(--card); 
+  border: 1px solid var(--line); 
+  border-radius: 0; 
+  padding: 40px 24px; 
+  margin: 0 auto;
+  max-width: none;
+}
+.lead-form .lead-grid { 
+  display: grid; 
+  grid-template-columns: 1fr; 
+  gap: 16px; 
+}
+.lead-form .lead-field { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 4px; 
+}
+.lead-form .lead-field.wide { 
+  grid-column: 1 / -1; 
+}
+.lead-form .sel { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 4px; 
+}
+.lead-form .sel span { 
+  font-size: 11px; 
+  letter-spacing: .1em; 
+  text-transform: uppercase; 
+  color: var(--muted); 
+}
+.lead-form select {
+  padding: 10px 14px; 
+  border: 1px solid var(--line); 
+  border-radius: 0; 
+  background: var(--card); 
+  color: var(--cream); 
+  font-size: 14px; 
+  font-family: inherit; 
+  min-width: 120px; 
+  cursor: pointer;
+}
+.lead-form select:hover, .lead-form select:focus { 
+  border-color: var(--beige); 
+  outline: none; 
+}
+.lead-form select option { 
+  background: var(--card); 
+  color: var(--cream); 
+}
+.lead-form .btn { 
+  width: 100%; 
+  padding: 12px; 
+  margin-top: 24px; 
+}
+
 /* FILTERS */
 .filters { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
 #f-search {
