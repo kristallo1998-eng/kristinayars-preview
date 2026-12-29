@@ -162,3 +162,44 @@
     if (!win && reopen) reopen.focus();
   });
 })();
+
+
+/* Lead form dynamic fields */
+function updateSizeFields() {
+  const model = document.querySelector("select[name=\"model\"]").value;
+  const sizeField = document.getElementById("size-field");
+  const bustHeightWrapper = document.getElementById("bust-height-wrapper");
+  const sizeSelect = sizeField.querySelector("select");
+  
+  // Clear existing options
+  sizeSelect.innerHTML = "";
+  
+  if (model === "lingerie") {
+    bustHeightWrapper.style.display = "block";
+    // Add bust options XS/S/M/L/XL
+    const bustOptions = ["", "XS", "S", "M", "L", "XL"];
+    bustOptions.forEach(val => {
+      const opt = document.createElement("option");
+      opt.value = opt.innerText = val;
+      sizeSelect.appendChild(opt);
+    });
+    // Hide height label if present
+    const heightLabels = document.querySelectorAll("label[span*=\"Рост\"], label[span*=\"Height\"]");
+    heightLabels.forEach(l => l.style.display = "none");
+  } else {
+    bustHeightWrapper.style.display = "block";
+    // Add height options 152-190
+    const heightOptions = [];
+    for (let i = 152; i <= 190; i++) {
+      heightOptions.push(i);
+    }
+    heightOptions.forEach(val => {
+      const opt = document.createElement("option");
+      opt.value = opt.innerText = val;
+      sizeSelect.appendChild(opt);
+    });
+    // Show height label
+    const heightLabels = document.querySelectorAll("label[span*=\"Рост\"], label[span*=\"Height\"]");
+    heightLabels.forEach(l => l.style.display = "block");
+  }
+}
