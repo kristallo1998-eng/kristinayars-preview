@@ -1668,3 +1668,24 @@ background-position:right 12px center;
 
 /* Убедимся, что option список тоже серый */
 .lead-field select option{background:var(--card)!important; color:var(--cream)!important}
+
+/* Ultra-strong rules to override browser defaults */
+.lead-field select{
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  background:var(--card) !important;
+  color:var(--cream) !important;
+  min-width:120px !important;
+  max-width:200px !important;
+  padding:10px 14px !important;
+  padding-right:30px !important;
+  border:1px solid var(--line) !important;
+  border-radius:0 !important;
+}
+
+.lead-field select option{
+  background:var(--card) !important;
+  color:var(--cream) !important;
+}
+
+.lead-field select::-ms-expand{display:none !important;}
