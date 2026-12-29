@@ -41,11 +41,13 @@
     clearError();
 
     var fName = field("name"), fContact = field("contact"), fItem = field("item");
-    var fSize = field("size"), fNotes = field("notes"), fConsent = field("consent");
+    var fSize = field("size"), fDeadline = field("deadline");
+    var fNotes = field("notes"), fConsent = field("consent");
     var name = fName.value.trim();
     var contact = fContact.value.trim();
     var item = fItem.value.trim();
     var size = fSize.value.trim();
+    var deadline = fDeadline ? fDeadline.value.trim() : "";
     var notes = fNotes.value.trim();
     var consent = fConsent.checked;
 
@@ -69,6 +71,7 @@
       "Изделие: " + item,
     ];
     if (size) lines.push("Размер / рост: " + size);
+    if (deadline) lines.push("Срок: " + deadline);
     if (notes) lines.push("Пожелания: " + notes);
     lines.push("Источник: форма на сайте " + (typeof siteUrl === "function" ? siteUrl("#lead") : "https://www.kristinayars.ru/#lead"));
 
@@ -76,7 +79,7 @@
     var url = bot + "?text=" + encodeURIComponent(lines.join("\n"));
 
     if (typeof window.ymGoal === "function") {
-      window.ymGoal("lead_submit", { item: item, source: "lead_form" });
+      window.ymGoal("lead_submit", { item: item, deadline: deadline, source: "lead_form" });
     }
 
     if (reopen) reopen.href = url;

@@ -762,7 +762,15 @@
             </select>
           </label>
           <label class="lead-field"><span>Размер / рост</span><input type="text" name="size" placeholder="Например, 44 / 168 см"></label>
-          <label class="lead-field lead-field-wide"><span>Мерки, ткань, пожелания</span><textarea name="notes" rows="3" placeholder="Цвет, ткань, сроки, пожелания по посадке"></textarea></label>
+          <label class="lead-field"><span>Срок</span>
+            <select name="deadline">
+              <option value="">Не выбран</option>
+              <option value="2–3 дня (обычный)">2–3 дня (обычный)</option>
+              <option value="Срочно (1–2 дня)">Срочно (1–2 дня)</option>
+              <option value="К конкретной дате">К конкретной дате (уточним)</option>
+            </select>
+          </label>
+          <label class="lead-field"><span>Мерки, ткань, пожелания</span><textarea name="notes" rows="3" placeholder="Цвет, ткань, пожелания по посадке"></textarea></label>
         </div>
         <label class="lead-consent"><input type="checkbox" name="consent"><span>Согласен(на) на обработку персональных данных согласно <a href="/personal-data/" target="_blank" rel="noopener noreferrer">политике конфиденциальности</a></span></label>
         <div class="lead-actions">
