@@ -153,77 +153,6 @@ button, a, [role="button"], select, input { -webkit-tap-highlight-color: transpa
   background: var(--olive); margin-top: 10px;
 }
 
-/* LEAD FORM — concise style matching site blocks */
-.lead-form { 
-  background: var(--card); 
-  border: 1px solid var(--line); 
-  border-radius: 0; 
-  padding: 40px 24px; 
-  margin: 0 auto;
-  max-width: none;
-}
-.lead-form .lead-grid { 
-  display: grid; 
-  grid-template-columns: 1fr; 
-  gap: 20px 24px; 
-}
-.lead-form .lead-field { 
-  display: flex; 
-  flex-direction: column; 
-  gap: 4px; 
-}
-.lead-form .lead-field.wide { 
-  grid-column: 1 / -1; 
-}
-.lead-form .sel { 
-  display: flex; 
-  flex-direction: column; 
-  gap: 4px; 
-  align-items: flex-start;
-}
-.lead-form .sel span { 
-  font-size: 11px; 
-  letter-spacing: .1em; 
-  text-transform: uppercase; 
-  color: var(--muted); 
-}
-.lead-form .sel > div { 
-  display: flex; 
-  align-items: center; 
-  gap: 12px; 
-  margin-bottom: 8px;
-  flex: 1;
-  min-width: 0;
-}
-.lead-form .sel > div input, .lead-form .sel > div select {
-  flex: 1;
-  min-width: 120px;
-}
-.lead-form select {
-  padding: 10px 14px; 
-  border: 1px solid var(--line); 
-  border-radius: 0; 
-  background: var(--card); 
-  color: var(--cream); 
-  font-size: 14px; 
-  font-family: inherit; 
-  min-width: 120px; 
-  cursor: pointer;
-}
-.lead-form select:hover, .lead-form select:focus { 
-  border-color: var(--beige); 
-  outline: none; 
-}
-.lead-form select option { 
-  background: var(--card); 
-  color: var(--cream); 
-}
-.lead-form .btn { 
-  width: 100%; 
-  padding: 12px; 
-  margin-top: 24px; 
-}
-
 /* FILTERS */
 .filters { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
 #f-search {
@@ -1723,7 +1652,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 /* Форма заявки на пошив (главная) */
 .lead-intro{max-width:720px;color:var(--muted);font-size:16px;margin-bottom:24px}
-.lead-form{width:100%;max-width:none;background:rgba(46,45,43,.52);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);padding:60px 24px;margin:0 auto}
+.lead-form{width:100%;max-width:none;background:rgba(46,45,43,.52);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);padding:28px;margin:0 auto}
 .lead-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}
 .lead-field-wide{grid-column:1 / -1}
 .lead-form .sel select,.lead-field input,.lead-field textarea{background-color:rgba(46,45,43,.52);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);color:var(--cream);border-radius:0;padding:8px 14px;font-size:14px;font-family:inherit;resize:vertical}
@@ -1741,11 +1670,10 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .lead-done{margin-top:18px;padding:16px 18px;border-left:2px solid var(--beige);background:rgba(216,208,189,.08);color:var(--cream);font-size:15px;line-height:1.6}
 .lead-done .btn{margin-left:12px;padding:8px 16px;font-size:13px}
 @media (max-width:900px){.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.lead-form{padding:60px 24px}.lead-grid{grid-template-columns:1fr;gap:14px}.lead-actions .btn{width:100%;text-align:center}.lead-done .btn{display:inline-block;width:100%;margin:12px 0 0;text-align:center}}
+@media (max-width:760px){.lead-form{padding:18px}.lead-grid{grid-template-columns:1fr;gap:14px}.lead-actions .btn{width:100%;text-align:center}.lead-done .btn{display:inline-block;width:100%;margin:12px 0 0;text-align:center}}
 .lead-form .sel select{background:transparent;color:var(--cream);border:1px solid var(--line);-webkit-appearance:none;appearance:none;padding:8px 14px;font-size:14px;cursor:text}
 .lead-form .sel select::-ms-expand{display:none}
 .lead-form .sel select:focus{outline:none}
-
 /* Return table styles */
 .return-table {
   width: 100%;
@@ -1789,3 +1717,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
     font-size: 12px;
   }
 }
+
+/* Скрытие полей, управляемых динамикой размеров в форме заявки */
+.lead-form .lead-field[hidden] { display: none !important; }
