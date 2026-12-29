@@ -537,13 +537,13 @@ button, a, [role="button"], select, input { -webkit-tap-highlight-color: transpa
 .chart-tile {
   position: relative; display: block; width: 100%; padding: 0;
   border: 1px solid var(--line); border-radius: 0;
-  background: #141312; cursor: pointer; overflow: hidden;
+  background: var(--card); cursor: pointer; overflow: hidden;
   transition: border-color .15s;
 }
 .chart-tile:hover { border-color: var(--beige); }
 .chart-tile img {
   width: 100%; height: auto; max-height: 260px; object-fit: contain;
-  display: block; background: #141312;
+  display: block; background: var(--card);
 }
 .chart-hint {
   display: block; padding: 8px 12px; font-size: 13px; text-align: center;
@@ -563,7 +563,7 @@ button, a, [role="button"], select, input { -webkit-tap-highlight-color: transpa
 }
 .chart-window img {
   width: 100%; height: auto; max-height: 78vh; object-fit: contain;
-  display: block; border-radius: 0; background: #141312;
+  display: block; border-radius: 0; background: var(--card);
 }
 .chart-window .btn { margin-top: 16px; }
 .modal-cat { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -1051,7 +1051,7 @@ a.pcard-img { display: flex; }
   color: var(--muted); margin-bottom: 5px;
 }
 .order-page-form select, .order-page-form input[type="text"] {
-  width: 100%; background: #141312; color: var(--cream);
+  width: 100%; background: var(--card); color: var(--cream);
   border: 1px solid var(--line); border-radius: 0; padding: 11px 12px; font-size: 15px;
 }
 .order-page-form .order-row { display: flex; gap: 12px; }
@@ -1117,7 +1117,7 @@ a.pcard-img { display: flex; }
 }
 .cart-item-img {
   position: relative; display: block; width: 72px; min-width: 0; max-width: 100%; aspect-ratio: 3/4;
-  border-radius: 0; overflow: hidden; background: #141312; flex: 0 0 auto; align-self: start;
+  border-radius: 0; overflow: hidden; background: var(--card); flex: 0 0 auto; align-self: start;
 }
 .cart-item-img picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .cart-item-img img { width: 100%; height: 100%; object-fit: cover; display: block; max-width: 100%; }
@@ -1135,7 +1135,7 @@ a.pcard-img { display: flex; }
 }
 .cart-item-opts select {
   width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
-  background: #141312; color: var(--cream); border: 1px solid var(--line);
+  background: var(--card); color: var(--cream); border: 1px solid var(--line);
   border-radius: 0; padding: 7px 9px; font-size: 13px;
 }
 .cart-custom { margin: 8px 0 0; font-size: 12px; }
